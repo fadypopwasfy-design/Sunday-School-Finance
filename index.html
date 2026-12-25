@@ -209,7 +209,43 @@ function openActivity(){activityForm.reset();activityModal.classList.add('show')
 document.getElementById('activityForm').addEventListener('submit',e=>{e.preventDefault();db.activities.push({id:crypto.randomUUID(),name:activityName.value,date:activityDate.value,budget:Number(activityBudget.value)||0,description:activityDescription.value});save();closeModal('activityModal');render()});
 function openTreasury(){treasuryForm.reset();treasuryModal.classList.add('show')}
 document.getElementById('treasuryForm').addEventListener('submit',e=>{e.preventDefault();db.treasuries.push({id:crypto.randomUUID(),name:treasuryName.value,opening:Number(treasuryOpening.value)||0});save();closeModal('treasuryModal');render()});
-document.getElementById('transferForm').addEventListener('submit',e=>{e.preventDefault();alert('ميزة التحويل بين الخزائن موقوفة مؤقتًا لحين توصيل طلب التحويل واعتماده كحركة واحدة آمنة في قاعدة البيانات. لن يتم تسجيل تحويل وهمي.');});
+document.getElementById('transferForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+
+ const from=document.getElementById('fromTreasury').value;
+ const to=document.getElementById('toTreasury').value;
+ const amount=Number(document.getElementById('transferAmount').value);
+ const description=document.getElementById('transferNote').value.trim();
+
+ if(!from||!to)return alert('اختار الخزنتين.');
+ if(from===to)return alert('مينفعش التحويل لنفس الخزينة.');
+ if(!amount||amount<=0)return alert('أدخل مبلغ صحيح.');
+
+ const btn=e.submitter;
+ if(btn)btn.disabled=true;
+
+ try{
+  const {error}=await sb.from('treasury_transfers').insert({
+   from_treasury_id:from,
+   to_treasury_id:to,
+   amount,
+   transfer_date:today(),
+   description,
+   created_by:currentUser.id,
+   status:'pending'
+  });
+
+  if(error)throw error;
+
+  e.target.reset();
+  await loadCloudData();
+  alert('تم تسجيل طلب التحويل، وهو الآن في انتظار الاعتماد.');
+ }catch(err){
+  alert('تعذر تسجيل التحويل: '+err.message);
+ }finally{
+  if(btn)btn.disabled=false;
+ }
+});
 function exportCSV(){let rows=[['التاريخ','النوع','التصنيف','المبلغ','الخزينة','البيان','الحالة'],...db.transactions.map(x=>[x.date,x.type==='income'?'إيراد':'مصروف',x.category,x.amount,db.treasuries.find(t=>t.id===x.treasuryId)?.name||'',x.description,x.status])];let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='تقرير-مدارس-الأحد.csv';a.click();URL.revokeObjectURL(a.href)}
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 // لا تُعرض أي بيانات تجريبية. يبدأ العرض بعد تسجيل الدخول وتحميل بيانات Supabase.
