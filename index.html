@@ -171,7 +171,8 @@ function applyRoleUI(){
  document.querySelectorAll('button[onclick="openTreasury()"]').forEach(b=>{if(!canTreasury)b.style.display='none';});
  document.querySelectorAll('button[onclick="openActivity()"]').forEach(b=>{if(!canActivity)b.style.display='none';});
  if(!canReview){document.querySelectorAll('#transactionsTable button').forEach(b=>b.style.display='none');}
- document.getElementById('users').querySelector('.notice').textContent='إدارة الحسابات والأدوار تتم من Supabase Auth وجدول profiles بواسطة مدير النظام.';document.getElementById('transferForm').style.display='none';
+document.getElementById('users').querySelector('.notice').textContent='إدارة الحسابات والأدوار تتم من Supabase Auth وجدول profiles بواسطة مدير النظام.';
+document.getElementById('transferForm').style.display=canTreasury?'grid':'none';
 }
 document.getElementById('loginForm').addEventListener('submit',async e=>{
  e.preventDefault();const btn=document.getElementById('loginButton'),err=document.getElementById('authError');btn.disabled=true;btn.textContent='جارٍ الدخول…';err.textContent='';
