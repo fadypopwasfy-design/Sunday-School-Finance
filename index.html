@@ -80,22 +80,45 @@ const today=()=>new Date().toISOString().slice(0,10);
 const supabaseUrl=window.APP_CONFIG?.SUPABASE_URL;
 const supabaseKey=window.APP_CONFIG?.SUPABASE_ANON_KEY;
 const sb=(window.supabase&&supabaseUrl&&supabaseKey)?window.supabase.createClient(supabaseUrl,supabaseKey):null;
-let currentUser=null,currentProfile=null,cloudSnapshot={treasuries:[],activities:[],transactions:[]};
-let db={treasuries:[],activities:[],transactions:[]};
-const clone=x=>JSON.parse(JSON.stringify(x));
+let currentUser=null,currentProfile=null;
+let cloudSnapshot={treasuries:[],activities:[],transactions:[],transfers:[]};
+let db={treasuries:[],activities:[],transactions:[],transfers:[]};
+
+const mapTransfer=r=>({
+ id:r.id,
+ fromTreasuryId:r.from_treasury_id,
+ toTreasuryId:r.to_treasury_id,
+ amount:Number(r.amount),
+ date:r.transfer_date,
+ description:r.description||'',
+ status:r.status,
+ createdBy:r.created_by,
+ approvedBy:r.approved_by
+});const clone=x=>JSON.parse(JSON.stringify(x));
 const mapTreasury=r=>({id:r.id,name:r.name,opening:Number(r.opening_balance||0)});
 const mapActivity=r=>({id:r.id,name:r.name,date:r.event_date||'',budget:Number(r.budget||0),description:r.description||''});
 const mapTransaction=r=>({id:r.id,type:r.type,category:r.category,amount:Number(r.amount),date:r.transaction_date,treasuryId:r.treasury_id,person:r.person_name||'',anonymous:!!r.is_anonymous,description:r.description,method:({'cash':'نقدي','bank_transfer':'تحويل بنكي','wallet':'محفظة إلكترونية','internal':'داخلي'})[r.method]||'نقدي',activityId:r.activity_id||'',status:r.status,created_by:r.created_by,reviewed_by:r.reviewed_by});
 const methodToDb={'نقدي':'cash','تحويل بنكي':'bank_transfer','محفظة إلكترونية':'wallet','داخلي':'internal'};
 async function loadCloudData(){
- const [t,a,x]=await Promise.all([
+ const [t,a,x,tr]=await Promise.all([
   sb.from('treasuries').select('*').eq('active',true).order('created_at'),
   sb.from('activities').select('*').order('created_at',{ascending:false}),
-  sb.from('transactions').select('*').order('transaction_date',{ascending:false})
+  sb.from('transactions').select('*').order('transaction_date',{ascending:false}),
+  sb.from('treasury_transfers').select('*').order('transfer_date',{ascending:false})
  ]);
- for(const r of [t,a,x])if(r.error)throw r.error;
- db={treasuries:t.data.map(mapTreasury),activities:a.data.map(mapActivity),transactions:x.data.map(mapTransaction)};
- cloudSnapshot=clone(db);render();applyRoleUI();
+
+ for(const r of [t,a,x,tr])if(r.error)throw r.error;
+
+ db={
+  treasuries:t.data.map(mapTreasury),
+  activities:a.data.map(mapActivity),
+  transactions:x.data.map(mapTransaction),
+  transfers:tr.data.map(mapTransfer)
+ };
+
+ cloudSnapshot=clone(db);
+ render();
+ applyRoleUI();
 }
 async function syncCloud(){
  if(!sb||!currentUser)return;
