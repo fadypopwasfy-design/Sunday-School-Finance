@@ -193,8 +193,40 @@ function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function renderRecent(){let rows=[...db.transactions].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);document.getElementById('recent').innerHTML=table(rows)}
 function renderTransactions(){let q=(document.getElementById('txSearch')?.value||'').toLowerCase();let rows=[...db.transactions].filter(x=>(x.description+x.category+(x.person||'')).toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date));let canReview=['admin','reviewer'].includes(currentProfile?.role);document.getElementById('transactionsTable').innerHTML=table(rows,canReview)}
 function renderActivities(){document.getElementById('activityGrid').innerHTML=db.activities.length?db.activities.map(a=>{let inc=db.transactions.filter(x=>x.activityId===a.id&&x.type==='income'&&x.status==='approved').reduce((s,x)=>s+x.amount,0),exp=db.transactions.filter(x=>x.activityId===a.id&&x.type==='expense'&&x.status==='approved').reduce((s,x)=>s+x.amount,0),used=exp;return `<div class="activity"><h3>${esc(a.name)}</h3><div class="muted small">${a.date||'بدون تاريخ'}</div><p class="small">الميزانية: <b>${fmt(a.budget)}</b></p><p class="small green">إيرادات: ${fmt(inc)}</p><p class="small red">مصروفات: ${fmt(exp)}</p><div class="progress"><i style="width:${Math.min(100,a.budget?used/a.budget*100:0)}%"></i></div><div class="muted small">المتبقي من الميزانية: ${fmt(a.budget-exp)}</div></div>`}).join(''):'<div class="empty">لم تتم إضافة أنشطة بعد</div>'}
-function renderTreasuries(){document.getElementById('treasuryGrid').innerHTML=db.treasuries.map(t=>`<div class="activity"><div class="muted small">خزينة</div><h3>${esc(t.name)}</h3><div class="value purple" style="font-size:23px;font-weight:800">${fmt(treasuryBalance(t))}</div><div class="muted small">الرصيد الافتتاحي: ${fmt(t.opening)}</div></div>`).join('');let opts=db.treasuries.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');['txTreasury','fromTreasury','toTreasury'].forEach(id=>document.getElementById(id).innerHTML=opts);document.getElementById('treasurySummary').innerHTML=db.treasuries.map(t=>`<div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #26364c"><span>${esc(t.name)}</span><b>${fmt(treasuryBalance(t))}</b></div>`).join('')}
-function renderChart(){let now=new Date(),months=[];for(let i=5;i>=0;i--){let d=new Date(now.getFullYear(),now.getMonth()-i,1);let key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');let ins=db.transactions.filter(x=>x.date.startsWith(key)&&x.type==='income'&&x.status==='approved').reduce((s,x)=>s+x.amount,0),outs=db.transactions.filter(x=>x.date.startsWith(key)&&x.type==='expense'&&x.status==='approved').reduce((s,x)=>s+x.amount,0);months.push({label:d.toLocaleDateString('ar-EG',{month:'short'}),ins,outs})}let max=Math.max(1,...months.flatMap(m=>[m.ins,m.outs]));document.getElementById('chart').innerHTML=months.map(m=>`<div class="barwrap"><div style="display:flex;align-items:end;gap:4px;height:145px"><div class="bar" title="${fmt(m.ins)}" style="height:${Math.max(4,m.ins/max*100)}%"></div><div class="bar exp" title="${fmt(m.outs)}" style="height:${Math.max(4,m.outs/max*100)}%"></div></div><span>${m.label}</span></div>`).join('')}
+function renderTreasuries(){
+ document.getElementById('treasuryGrid').innerHTML=db.treasuries.map(t=>`<div class="activity"><div class="muted small">خزينة</div><h3>${esc(t.name)}</h3><div class="value purple" style="font-size:23px;font-weight:800">${fmt(treasuryBalance(t))}</div><div class="muted small">الرصيد الافتتاحي: ${fmt(t.opening)}</div></div>`).join('');
+
+ let opts=db.treasuries.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');
+ ['txTreasury','fromTreasury','toTreasury'].forEach(id=>document.getElementById(id).innerHTML=opts);
+
+ document.getElementById('treasurySummary').innerHTML=db.treasuries.map(t=>`<div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #26364c"><span>${esc(t.name)}</span><b>${fmt(treasuryBalance(t))}</b></div>`).join('');
+
+ const canReview=['admin','reviewer'].includes(currentProfile?.role);
+ const transfers=[...db.transfers].sort((a,b)=>b.date.localeCompare(a.date));
+
+ let html='<div class="box" style="margin-top:16px"><div class="boxhead"><h3>سجل التحويلات بين الخزائن</h3></div>';
+
+ if(!transfers.length){
+  html+='<div class="empty">لا توجد تحويلات حتى الآن</div>';
+ }else{
+  html+='<table><thead><tr><th>التاريخ</th><th>من خزينة</th><th>إلى خزينة</th><th>المبلغ</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody>';
+
+  html+=transfers.map(x=>{
+   const from=db.treasuries.find(t=>t.id===x.fromTreasuryId)?.name||'—';
+   const to=db.treasuries.find(t=>t.id===x.toTreasuryId)?.name||'—';
+   const action=x.status==='pending'&&canReview
+    ?`<div class="actions"><button class="btn good" onclick="reviewTransfer('${x.id}','approved')">اعتماد</button><button class="btn danger" onclick="reviewTransfer('${x.id}','rejected')">رفض</button></div>`
+    :'—';
+
+   return `<tr><td>${x.date||''}</td><td>${esc(from)}</td><td>${esc(to)}</td><td>${fmt(x.amount)}</td><td>${statusTag(x.status)}</td><td>${action}</td></tr>`;
+  }).join('');
+
+  html+='</tbody></table>';
+ }
+
+ html+='</div>';
+ document.getElementById('treasuryGrid').insertAdjacentHTML('afterend',html);
+}function renderChart(){let now=new Date(),months=[];for(let i=5;i>=0;i--){let d=new Date(now.getFullYear(),now.getMonth()-i,1);let key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');let ins=db.transactions.filter(x=>x.date.startsWith(key)&&x.type==='income'&&x.status==='approved').reduce((s,x)=>s+x.amount,0),outs=db.transactions.filter(x=>x.date.startsWith(key)&&x.type==='expense'&&x.status==='approved').reduce((s,x)=>s+x.amount,0);months.push({label:d.toLocaleDateString('ar-EG',{month:'short'}),ins,outs})}let max=Math.max(1,...months.flatMap(m=>[m.ins,m.outs]));document.getElementById('chart').innerHTML=months.map(m=>`<div class="barwrap"><div style="display:flex;align-items:end;gap:4px;height:145px"><div class="bar" title="${fmt(m.ins)}" style="height:${Math.max(4,m.ins/max*100)}%"></div><div class="bar exp" title="${fmt(m.outs)}" style="height:${Math.max(4,m.outs/max*100)}%"></div></div><span>${m.label}</span></div>`).join('')}
 function renderReport(){let cats={};db.transactions.filter(x=>x.status==='approved').forEach(x=>{let k=(x.type==='income'?'إيراد: ':'مصروف: ')+x.category;cats[k]=(cats[k]||0)+x.amount});document.getElementById('categoryReport').innerHTML=Object.entries(cats).length?`<table><thead><tr><th>التصنيف</th><th>الإجمالي</th></tr></thead><tbody>${Object.entries(cats).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${fmt(v)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">لا توجد بيانات</div>'}
 function navigate(p){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById(p).classList.remove('hidden');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));let names={dashboard:'لوحة التحكم',transactions:'العمليات المالية',activities:'الأنشطة',treasuries:'الخزائن',reports:'التقارير',users:'المستخدمون',settings:'الإعدادات'};document.getElementById('pageTitle').textContent=names[p];}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
@@ -204,7 +236,39 @@ document.getElementById('txType').addEventListener('change',updateCats);
 function closeModal(id){document.getElementById(id).classList.remove('show')}
 document.getElementById('txForm').addEventListener('submit',e=>{e.preventDefault();let type=txType.value,amount=Number(txAmount.value);if(!amount||amount<=0)return alert('أدخل مبلغًا صحيحًا');let item={id:crypto.randomUUID(),type,category:txCategory.value,amount,date:txDate.value,treasuryId:txTreasury.value,person:txAnonymous.checked?'':txPerson.value,anonymous:txAnonymous.checked,description:txDescription.value,method:txMethod.value,activityId:txActivity.value,status:type==='expense'?'pending':'approved'};db.transactions.push(item);save();closeModal('txModal');render();alert(type==='expense'?'تم تسجيل المصروف وإرساله للمراجعة. لن يؤثر على رصيد الخزينة قبل الاعتماد.':'تم تسجيل الإيراد.');});
 function approve(id){if(!['admin','reviewer'].includes(currentProfile?.role))return alert('ليس لديك صلاحية الاعتماد.');let x=db.transactions.find(t=>t.id===id);if(x&&x.status==='pending'){x.status='approved';save();render()}}
-function reject(id){if(!['admin','reviewer'].includes(currentProfile?.role))return alert('ليس لديك صلاحية الرفض.');let x=db.transactions.find(t=>t.id===id);if(x&&x.status==='pending'){x.status='rejected';save();render()}}
+async function reviewTransfer(id,status){
+ if(!['admin','reviewer'].includes(currentProfile?.role))
+  return alert('ليس لديك صلاحية الاعتماد.');
+
+ const transfer=db.transfers.find(x=>x.id===id);
+ if(!transfer||transfer.status!=='pending')
+  return alert('التحويل غير موجود أو تمت مراجعته بالفعل.');
+
+ const message=status==='approved'
+  ?'هل أنت متأكد من اعتماد التحويل؟'
+  :'هل أنت متأكد من رفض التحويل؟';
+
+ if(!confirm(message))return;
+
+ try{
+  const {error}=await sb.from('treasury_transfers')
+   .update({
+    status,
+    approved_by:currentUser.id
+   })
+   .eq('id',id)
+   .eq('status','pending');
+
+  if(error)throw error;
+
+  await loadCloudData();
+  alert(status==='approved'?'تم اعتماد التحويل.':'تم رفض التحويل.');
+ }catch(err){
+  alert('تعذر تنفيذ الإجراء: '+err.message);
+ }
+}
+ 
+ function reject(id){if(!['admin','reviewer'].includes(currentProfile?.role))return alert('ليس لديك صلاحية الرفض.');let x=db.transactions.find(t=>t.id===id);if(x&&x.status==='pending'){x.status='rejected';save();render()}}
 function openActivity(){activityForm.reset();activityModal.classList.add('show')}
 document.getElementById('activityForm').addEventListener('submit',e=>{e.preventDefault();db.activities.push({id:crypto.randomUUID(),name:activityName.value,date:activityDate.value,budget:Number(activityBudget.value)||0,description:activityDescription.value});save();closeModal('activityModal');render()});
 function openTreasury(){treasuryForm.reset();treasuryModal.classList.add('show')}
