@@ -82,6 +82,6 @@
 <div class="modal" id="activityModal"><div class="dialog"><h2>إضافة نشاط</h2><form id="activityForm"><div class="field"><label>اسم النشاط</label><input id="activityName" required></div><div class="formgrid"><div class="field"><label>التاريخ</label><input id="activityDate" type="date"></div><div class="field"><label>الميزانية المتوقعة</label><input id="activityBudget" type="number" min="0" step=".01"></div></div><div class="field"><label>الوصف</label><textarea id="activityDescription"></textarea></div><div class="dialogfoot"><button class="btn primary">حفظ النشاط</button><button type="button" class="btn" onclick="closeModal('activityModal')">إلغاء</button></div></form></div></div>
 <div class="modal" id="treasuryModal"><div class="dialog"><h2>إضافة خزينة</h2><form id="treasuryForm"><div class="field"><label>اسم الخزينة</label><input id="treasuryName" required></div><div class="field"><label>الرصيد الافتتاحي</label><input id="treasuryOpening" type="number" min="0" step=".01" value="0"></div><div class="dialogfoot"><button class="btn primary">حفظ الخزينة</button><button type="button" class="btn" onclick="closeModal('treasuryModal')">إلغاء</button></div></form></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="cloud.js"></script>
-<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){navigator.serviceWorker.register("./sw.js").catch(console.warn)}</script>
+<script src="config.js"></script>
+<script src="cloud.js"></script><script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){navigator.serviceWorker.register("./sw.js").catch(console.warn)}</script>
 </body></html>
