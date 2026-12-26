@@ -295,7 +295,13 @@ document.getElementById('transferForm').addEventListener('submit',async e=>{
  if(!from||!to)return alert('اختار الخزنتين.');
  if(from===to)return alert('مينفعش التحويل لنفس الخزينة.');
  if(!amount||amount<=0)return alert('أدخل مبلغ صحيح.');
+const availableBalance=treasuryBalance(db.treasuries.find(t=>t.id===from))
+-db.transfers
+.filter(t=>t.fromTreasuryId===from&&t.status==='pending')
+.reduce((sum,t)=>sum+t.amount,0);
 
+if(amount>availableBalance)
+ return alert('رصيد الخزينة غير كافٍ لإتمام التحويل.');
  const btn=e.submitter;
  if(btn)btn.disabled=true;
 
