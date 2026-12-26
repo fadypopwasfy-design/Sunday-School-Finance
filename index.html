@@ -3,25 +3,32 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101827"><meta name="description" content="نظام إدارة حسابات خدمة مدارس الأحد">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
-<title>خدمة مدارس الأحد | الإدارة المالية</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:,"><title>خدمة مدارس الأحد | الإدارة المالية</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
-:root{--bg:#0b1220;--panel:#111c2d;--panel2:#172438;--line:#26364c;--text:#eef4fb;--muted:#91a2b8;--purple:#8b78ff;--green:#37c995;--red:#f07886;--gold:#e8bd69;--blue:#6aa8ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% -20%,#29245b 0,transparent 38%),var(--bg);color:var(--text);font-family:'Cairo',Tahoma,sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.side{background:#0e1929;border-left:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh}.brand{padding:8px 12px 26px;border-bottom:1px solid var(--line);margin-bottom:20px}.brandmark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#8b78ff,#3b9bba);display:grid;place-items:center;font-size:22px;margin-bottom:12px}.brand h2{font-size:17px;margin:0}.brand p{color:var(--muted);font-size:11px;margin:3px 0}.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#a9b8ca;text-align:right;padding:12px 14px;border-radius:12px;font-weight:600}.nav button.active,.nav button:hover{background:#222b49;color:white}.nav .ico{display:inline-block;width:27px}.sidefoot{position:absolute;bottom:20px;color:#71839a;font-size:11px;padding:0 12px}.main{padding:26px 32px 48px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:12px}.eyebrow{color:var(--muted);font-size:12px}.top h1{font-size:25px;margin:2px 0}.topright{display:flex;align-items:center;gap:10px}.avatar{background:#302a58;color:#d8d0ff;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-weight:800}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 15px;border-radius:11px;font-weight:700}.btn.primary{background:linear-gradient(135deg,#7766ee,#6655ce);border:0}.btn.good{background:#173c37;border-color:#24665a;color:#9df0d2}.btn.danger{background:#442631;border-color:#70404c;color:#ffc0c8}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.card,.box{background:linear-gradient(145deg,#152338,#111b2b);border:1px solid var(--line);border-radius:17px;padding:18px}.card .label{font-size:12px;color:var(--muted)}.card .value{font-size:25px;font-weight:800;margin:7px 0 2px;letter-spacing:.2px}.card .hint{font-size:11px;color:var(--muted)}.green{color:var(--green)}.red{color:var(--red)}.purple{color:#b8aaff}.gold{color:var(--gold)}.layout{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}.boxhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.boxhead h3{margin:0;font-size:16px}.muted{color:var(--muted)}.small{font-size:12px}.chart{height:185px;display:flex;align-items:end;gap:12px;padding:15px 5px 0;border-bottom:1px solid var(--line)}.barwrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:7px}.bar{width:min(30px,70%);border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#9a8bff,#6154bf);min-height:5px;position:relative}.bar.exp{background:linear-gradient(180deg,#f28c9a,#a94d69)}.barwrap span{font-size:10px;color:var(--muted)}.legend{display:flex;gap:16px;margin-top:12px;font-size:11px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:5px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:right;padding:12px 10px;border-bottom:1px solid #25354a;font-size:12px}th{color:#91a2b8;font-weight:600}td{color:#e0e9f4}.tag{font-size:10px;padding:4px 9px;border-radius:20px;background:#26354b;color:#c4d2e3}.tag.pending{background:#493a25;color:#f5d28b}.tag.approved{background:#183d37;color:#8fe4c5}.tag.rejected{background:#492932;color:#ffb2bd}.actions{display:flex;gap:7px;flex-wrap:wrap}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:12px;color:#aebed0}.field input,.field select,.field textarea,.search{background:#0d1726;border:1px solid #30415a;border-radius:10px;padding:11px;color:#eef4fb;outline:none;width:100%}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--purple)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.full{grid-column:1/-1}.modal{position:fixed;inset:0;background:#050a12c9;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.show{display:flex}.dialog{width:min(560px,100%);background:#142136;border:1px solid #35445a;border-radius:18px;padding:22px;max-height:90vh;overflow:auto;box-shadow:0 25px 80px #0009}.dialog h2{margin:0 0 18px;font-size:19px}.dialogfoot{display:flex;justify-content:flex-start;gap:8px;margin-top:16px}.empty{text-align:center;padding:35px;color:var(--muted)}.hidden{display:none!important}.activitygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.activity{background:#152338;border:1px solid var(--line);border-radius:15px;padding:17px}.activity h3{font-size:15px;margin:0 0 8px}.progress{height:7px;background:#2b3a50;border-radius:9px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,#8c7cff,#3cc99a)}.notice{background:#282642;border:1px solid #49416e;color:#d4ccff;padding:12px 15px;border-radius:12px;font-size:12px;margin-bottom:17px}.mobilebar{display:none}
-@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.activitygrid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:700px){.app{display:block}.side{display:none}.main{padding:18px 14px 88px}.top h1{font-size:20px}.topright .btn{padding:8px;font-size:11px}.cards{gap:9px}.card{padding:13px}.card .value{font-size:20px}.activitygrid{grid-template-columns:1fr}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#101b2b;border-top:1px solid var(--line);justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}.mobilebar button{background:none;border:0;color:#aab8c9;font-size:10px;display:grid;gap:2px;justify-items:center}.mobilebar button.active{color:#b5aaff}.mobilebar b{font-size:18px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}}
-</style>
-<script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-#authGate{position:fixed;inset:0;background:#09111f;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px}
-#authGate .dialog{width:min(430px,100%)}#authError{color:#ff9eaa;font-size:12px;min-height:20px}
+:root{--bg:#f3f6fa;--panel:#fff;--panel2:#f5f8fc;--line:#e5ebf2;--text:#172b43;--muted:#718198;--purple:#5277b8;--green:#159a72;--red:#d65c68;--gold:#b98224;--blue:#3978b9;--navy:#173650;--teal:#1a8b87}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'Cairo',Tahoma,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}.side{background:linear-gradient(180deg,#173b55,#123148);border:0;padding:25px 17px;position:sticky;top:0;height:100vh;color:#fff;box-shadow:5px 0 24px #19364b12}.brand{padding:7px 13px 25px;border-bottom:1px solid #ffffff20;margin-bottom:23px}.brandmark{width:50px;height:50px;border-radius:16px;background:linear-gradient(135deg,#42b8ad,#267c91);display:grid;place-items:center;font-size:24px;margin-bottom:13px;box-shadow:0 8px 18px #061f2c55}.brand h2{font-size:18px;margin:0;color:#fff}.brand p{color:#b8cbd8;font-size:11px;margin:4px 0}.nav{display:grid;gap:8px}.nav button{border:0;background:transparent;color:#c2d2df;text-align:right;padding:13px 15px;border-radius:12px;font-weight:600;transition:.2s}.nav button.active,.nav button:hover{background:#ffffff19;color:#fff;box-shadow:inset -3px 0 #53c3b4}.nav .ico{display:inline-grid;place-items:center;width:30px;font-size:17px}.sidefoot{position:absolute;bottom:20px;color:#a7bdcc;font-size:10px;padding:0 12px}.main{padding:30px 38px 55px;max-width:1600px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:12px;padding:18px 23px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 20px #263f5a08}.eyebrow{color:var(--muted);font-size:12px}.top h1{font-size:25px;margin:2px 0;color:#18344c}.topright{display:flex;align-items:center;gap:12px}.avatar{background:#e3f2f0;color:#167c77;border-radius:13px;width:42px;height:42px;display:grid;place-items:center;font-weight:800}.btn{border:1px solid #dce5ed;background:#fff;color:#29445e;padding:10px 16px;border-radius:10px;font-weight:700;box-shadow:0 2px 5px #1c39500a}.btn:hover{background:#f3f8fb}.btn.primary{background:linear-gradient(135deg,#218f8a,#2679a2);color:white;border:0;box-shadow:0 5px 13px #218f8a30}.btn.good{background:#e6f6f0;border-color:#ccecdf;color:#147c5b}.btn.danger{background:#fff0f1;border-color:#f5d6d9;color:#bd4856}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-bottom:20px}.card,.box{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 5px 22px #243d5708}.card{position:relative;overflow:hidden;min-height:132px}.card:after{content:'';position:absolute;right:0;top:0;bottom:0;width:4px;background:#4e8da9}.card:nth-child(2):after{background:#22a47c}.card:nth-child(3):after{background:#dc6974}.card:nth-child(4):after{background:#d5a13e}.card .label{font-size:12px;color:var(--muted);font-weight:600}.card .value{font-size:27px;font-weight:800;margin:8px 0 1px;letter-spacing:.2px;color:#1d3851}.card .hint{font-size:11px;color:#8795a7}.green{color:var(--green)!important}.red{color:var(--red)!important}.purple{color:#5277b8!important}.gold{color:#b98224!important}.layout{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}.boxhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #edf1f5}.boxhead h3{margin:0;font-size:16px;color:#203d56}.muted{color:var(--muted)}.small{font-size:12px}.chart{height:185px;display:flex;align-items:end;gap:12px;padding:15px 5px 0;border-bottom:1px solid var(--line)}.barwrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:7px}.bar{width:min(32px,70%);border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#6b9ed1,#3976b3);min-height:5px;position:relative}.bar.exp{background:linear-gradient(180deg,#ef9aa2,#d26070)}.barwrap span{font-size:10px;color:var(--muted)}.legend{display:flex;gap:16px;margin-top:12px;font-size:11px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:5px}.tablewrap{overflow:auto}table{width:100%;border-collapse:separate;border-spacing:0;min-width:600px}th,td{text-align:right;padding:13px 12px;border-bottom:1px solid #edf1f5;font-size:12px}th{color:#718198;font-weight:700;background:#f7f9fc}th:first-child{border-radius:0 9px 0 0}th:last-child{border-radius:9px 0 0 0}td{color:#344d65}.tag{font-size:10px;padding:5px 10px;border-radius:20px;background:#edf2f7;color:#52667c}.tag.pending{background:#fff5df;color:#9a6a17}.tag.approved{background:#e5f6ef;color:#16815e}.tag.rejected{background:#fff0f1;color:#bd4856}.actions{display:flex;gap:7px;flex-wrap:wrap}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px;flex-wrap:wrap}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:12px;color:#536b81;font-weight:600}.field input,.field select,.field textarea,.search{background:#fbfcfe;border:1px solid #dce5ed;border-radius:10px;padding:11px 12px;color:#243d55;outline:none;width:100%}.field input:focus,.field select:focus,.field textarea:focus{border-color:#3d9c9a;box-shadow:0 0 0 3px #3d9c9a18}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.full{grid-column:1/-1}.modal{position:fixed;inset:0;background:#142a3b88;backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.show{display:flex}.dialog{width:min(560px,100%);background:#fff;border:1px solid #e2eaf0;border-radius:19px;padding:24px;max-height:90vh;overflow:auto;box-shadow:0 25px 80px #102c4450}.dialog h2{margin:0 0 18px;font-size:19px;color:#1d3c56}.dialogfoot{display:flex;justify-content:flex-start;gap:8px;margin-top:16px}.empty{text-align:center;padding:35px;color:var(--muted)}.hidden{display:none!important}.activitygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.activity{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 4px 16px #243d5708}.activity h3{font-size:15px;margin:0 0 8px;color:#203d56}.progress{height:7px;background:#edf2f6;border-radius:9px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,#3b9b9a,#4d8db8)}.notice{background:#edf7f8;border:1px solid #d5ebeb;color:#397579;padding:12px 15px;border-radius:12px;font-size:12px;margin-bottom:18px}.mobilebar{display:none}
+@media(max-width:1100px){.main{padding:22px}.cards{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.activitygrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.app{display:block}.side{display:none}.main{padding:14px 12px 88px}.top{padding:13px 15px;margin-bottom:16px}.top h1{font-size:20px}.topright .btn{padding:8px;font-size:11px}.cards{gap:9px}.card{padding:13px;min-height:115px}.card .value{font-size:20px}.activitygrid{grid-template-columns:1fr}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 -4px 18px #203d5610}.mobilebar button{background:none;border:0;color:#70839a;font-size:10px;display:grid;gap:2px;justify-items:center}.mobilebar button.active{color:#218f8a}.mobilebar b{font-size:18px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}}
+
+
+/* Glass bottom navigation redesign */
+.app{display:block;min-height:100vh}
+.side{position:fixed;z-index:20;left:50%;right:auto;bottom:20px;top:auto;transform:translateX(-50%);height:auto;width:min(900px,calc(100% - 40px));padding:10px 14px;border:1px solid rgba(255,255,255,.58);border-radius:24px;background:rgba(255,255,255,.68);backdrop-filter:blur(22px) saturate(175%);-webkit-backdrop-filter:blur(22px) saturate(175%);box-shadow:0 14px 45px rgba(31,55,82,.16),inset 0 1px 0 rgba(255,255,255,.8);color:var(--text)}
+.brand,.sidefoot{display:none!important}
+.nav{display:flex;align-items:center;justify-content:space-around;gap:5px}
+.nav button{flex:1;min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 5px;border-radius:15px;color:#61748a;font-size:11px;white-space:nowrap}
+.nav button .ico{width:auto;font-size:19px;line-height:1.2}
+.nav button.active,.nav button:hover{background:rgba(49,111,170,.12);color:#245d91}
+.main{padding:30px 38px 125px;max-width:1500px;width:100%;margin:auto}
+.mobilebar{display:none!important}
+@media(max-width:700px){.side{bottom:12px;width:calc(100% - 20px);padding:7px 5px;border-radius:20px}.nav{gap:1px}.nav button{font-size:9px;padding:7px 1px}.nav button .ico{font-size:17px}.main{padding:18px 14px 112px}}
+@media(prefers-reduced-transparency:reduce){.side{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.96)}}
+
 </style>
 </head>
 <body>
-<div id="authGate"><div class="dialog"><div class="brandmark">✝</div><h2>تسجيل الدخول</h2><p class="muted small">خدمة مدارس الأحد · الإدارة المالية</p><form id="loginForm"><div class="field"><label>البريد الإلكتروني</label><input id="loginEmail" type="email" autocomplete="username" required></div><div class="field"><label>كلمة المرور</label><input id="loginPassword" type="password" autocomplete="current-password" required></div><div id="authError"></div><button id="loginButton" class="btn primary" style="width:100%">دخول آمن</button></form><p class="muted small" style="margin-top:14px">يتم إنشاء حسابات المستخدمين بواسطة مدير النظام من لوحة Supabase.</p></div></div>
 <div class="app">
 <aside class="side">
  <div class="brand"><div class="brandmark">✝</div><h2>خدمة مدارس الأحد</h2><p>مدارس أحد ثانوي · كاتدرائية مار جرجس</p><p>أرمنت الحيط</p></div>
@@ -33,11 +40,11 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:gri
   <button data-page="reports"><span class="ico">▤</span>التقارير</button>
   <button data-page="users"><span class="ico">♙</span>المستخدمون</button>
   <button data-page="settings"><span class="ico">⚙</span>الإعدادات</button>
- </nav><div class="sidefoot">قاعدة بيانات سحابية · Supabase</div>
+ </nav><div class="sidefoot">نظام الإدارة المالية · اتصال سحابي</div>
 </aside>
 <main class="main">
- <header class="top"><div><div class="eyebrow">كاتدرائية مار جرجس – أرمنت الحيط</div><h1 id="pageTitle">لوحة التحكم</h1></div><div class="topright"><button class="btn primary" onclick="openTransaction()">＋ تسجيل عملية</button><div class="avatar" id="userAvatar">م</div><button class="btn" id="logoutButton" type="button">خروج</button></div></header>
- <div id="notice" class="notice">متصل بقاعدة البيانات السحابية بعد تسجيل الدخول.</div>
+ <header class="top"><div><div class="eyebrow">كاتدرائية مار جرجس – أرمنت الحيط</div><h1 id="pageTitle">لوحة التحكم</h1></div><div class="topright"><button class="btn primary" onclick="openTransaction()">＋ تسجيل عملية</button><div class="avatar" id="avatar">م</div></div></header>
+ <div id="notice" class="notice">جارٍ الاتصال بقاعدة البيانات السحابية...</div>
  <section id="dashboard" class="page">
   <div class="cards">
    <div class="card"><div class="label">الرصيد الإجمالي</div><div class="value purple" id="balance">0 ج.م</div><div class="hint">مجموع أرصدة الخزائن</div></div>
@@ -53,10 +60,10 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:gri
  </section>
  <section id="transactions" class="page hidden"><div class="toolbar"><div class="muted small">سجل الإيرادات والمصروفات وحالة اعتمادها</div><div class="actions"><input class="search" id="txSearch" placeholder="ابحث بالبيان أو التصنيف..." oninput="renderTransactions()" style="width:230px"><button class="btn primary" onclick="openTransaction()">＋ عملية جديدة</button></div></div><div class="box"><div class="tablewrap" id="transactionsTable"></div></div></section>
  <section id="activities" class="page hidden"><div class="toolbar"><div class="muted small">ميزانية مستقلة لكل نشاط ومتابعة التحصيل</div><button class="btn primary" onclick="openActivity()">＋ إضافة نشاط</button></div><div class="activitygrid" id="activityGrid"></div></section>
- <section id="treasuries" class="page hidden"><div class="toolbar"><div class="muted small">إدارة الخزائن والعهد والتحويلات</div><button class="btn primary" onclick="openTreasury()">＋ خزينة جديدة</button></div><div class="activitygrid" id="treasuryGrid"></div><div class="box" style="margin-top:16px"><div class="boxhead"><h3>تحويل بين الخزائن</h3></div><div class="notice">التحويلات تُسجّل أولًا كطلبات معلّقة، ولا تتغير الأرصدة إلا بعد اعتمادها.</div><form id="transferForm" class="formgrid"><div class="field"><label>من خزينة</label><select id="fromTreasury"></select></div><div class="field"><label>إلى خزينة</label><select id="toTreasury"></select></div><div class="field"><label>المبلغ بالجنيه</label><input id="transferAmount" type="number" min="0.01" step="0.01" required></div><div class="field"><label>ملاحظات</label><input id="transferNote"></div><div class="full"><button class="btn primary">تنفيذ التحويل</button></div></form></div></section>
+ <section id="treasuries" class="page hidden"><div class="toolbar"><div class="muted small">إدارة الخزائن والعهد والتحويلات</div><button class="btn primary" onclick="openTreasury()">＋ خزينة جديدة</button></div><div class="activitygrid" id="treasuryGrid"></div><div class="box" style="margin-top:16px"><div class="boxhead"><h3>تحويل بين الخزائن</h3></div><form id="transferForm" class="formgrid"><div class="field"><label>من خزينة</label><select id="fromTreasury"></select></div><div class="field"><label>إلى خزينة</label><select id="toTreasury"></select></div><div class="field"><label>المبلغ بالجنيه</label><input id="transferAmount" type="number" min="0.01" step="0.01" required></div><div class="field"><label>ملاحظات</label><input id="transferNote"></div><div class="full"><button class="btn primary">تنفيذ التحويل</button></div></form></div><div class="box" style="margin-top:16px"><div class="boxhead"><h3>التحويلات وطلبات الاعتماد</h3></div><div class="tablewrap" id="transfersTable"></div></div></section>
  <section id="reports" class="page hidden"><div class="toolbar"><div class="muted small">ملخص مالي للعمليات المعتمدة</div><button class="btn" onclick="exportCSV()">تصدير Excel / CSV</button></div><div class="cards"><div class="card"><div class="label">إيرادات معتمدة</div><div class="value green" id="rIncome">0</div></div><div class="card"><div class="label">مصروفات معتمدة</div><div class="value red" id="rExpense">0</div></div><div class="card"><div class="label">صافي الحركة</div><div class="value purple" id="rNet">0</div></div><div class="card"><div class="label">عدد العمليات</div><div class="value" id="rCount">0</div></div></div><div class="box"><div class="boxhead"><h3>تفصيل حسب التصنيف</h3></div><div id="categoryReport"></div></div></section>
- <section id="users" class="page hidden"><div class="notice">إدارة المستخدمين الفعلية وتسجيل الدخول متعدد الأجهزة تتطلب ربط قاعدة البيانات السحابية وتفعيل حسابات المستخدمين.</div><div class="box"><div class="boxhead"><h3>الأدوار المقترحة</h3></div><div class="tablewrap"><table><thead><tr><th>الدور</th><th>الصلاحيات</th></tr></thead><tbody><tr><td>مدير النظام</td><td>كل الإعدادات والعمليات والاعتمادات</td></tr><tr><td>أمين الصندوق</td><td>تسجيل الإيرادات والمصروفات ومتابعة الخزائن</td></tr><tr><td>مسؤول الأنشطة</td><td>إدارة الأنشطة والتحصيل والمصروفات الخاصة بها</td></tr><tr><td>المراجع</td><td>اعتماد أو رفض العمليات المعلقة</td></tr><tr><td>مشاهد التقارير</td><td>قراءة التقارير دون تعديل</td></tr></tbody></table></div></div></section>
- <section id="settings" class="page hidden"><div class="box"><h3>إعدادات الخدمة</h3><div class="field"><label>اسم الخدمة</label><input value="خدمة مدارس الأحد" readonly></div><div class="field"><label>الاسم الكامل</label><input value="مدارس أحد ثانوي – كاتدرائية مار جرجس – أرمنت الحيط" readonly></div><div class="field"><label>العملة</label><input value="الجنيه المصري (EGP)" readonly></div><div class="field"><label>سياسة المصروفات</label><input value="تتطلب مراجعة واعتماد قبل الخصم" readonly></div><div class="notice">البيانات محفوظة على Supabase. لا تستخدم أدوات حذف مباشرة؛ تصحيح أو إلغاء العمليات المالية يجب أن يتم بسجل مراجعة.</div></div></section>
+ <section id="users" class="page hidden"><div id="usersAdmin" class="box"><div class="boxhead"><h3>إضافة مستخدم جديد</h3></div><form id="userForm" class="formgrid"><div class="field"><label>الاسم بالكامل</label><input id="newUserName" required></div><div class="field"><label>البريد الإلكتروني</label><input id="newUserEmail" type="email" required></div><div class="field"><label>كلمة المرور (8 أحرف على الأقل)</label><input id="newUserPassword" type="password" minlength="8" required></div><div class="field"><label>الدور</label><select id="newUserRole"><option value="treasurer">أمين الصندوق</option><option value="activity_manager">مسؤول الأنشطة</option><option value="reviewer">المراجع</option><option value="viewer">مشاهد التقارير</option><option value="admin">مدير النظام</option></select></div><div class="full"><button class="btn primary">إنشاء الحساب</button></div></form></div><div class="box" style="margin-top:16px"><div class="boxhead"><h3>حسابات المستخدمين</h3><button class="btn" onclick="loadUsers()">تحديث</button></div><div class="tablewrap" id="usersTable"></div></div><div class="notice" style="margin-top:16px">الأدوار الخمسة مفعّلة بصلاحيات قاعدة البيانات. إنشاء الحسابات يتم بخدمة آمنة على الخادم، ولا يُستخدم المفتاح السري داخل المتصفح.</div></section>
+ <section id="settings" class="page hidden"><div class="box"><h3>إعدادات الخدمة</h3><div class="field"><label>اسم الخدمة</label><input value="خدمة مدارس الأحد" readonly></div><div class="field"><label>الاسم الكامل</label><input value="مدارس أحد ثانوي – كاتدرائية مار جرجس – أرمنت الحيط" readonly></div><div class="field"><label>العملة</label><input value="الجنيه المصري (EGP)" readonly></div><div class="field"><label>سياسة المصروفات</label><input value="تتطلب مراجعة واعتماد قبل الخصم" readonly></div><p class="muted small">تُحفظ البيانات على قاعدة البيانات السحابية، ولا يمكن مسحها من هذه الشاشة.</p></div></section>
 </main>
 </div>
 <nav class="mobilebar" id="mobileNav"><button data-page="dashboard" class="active"><b>▦</b>الرئيسية</button><button data-page="transactions"><b>⇄</b>العمليات</button><button data-page="activities"><b>♧</b>الأنشطة</button><button data-page="treasuries"><b>▣</b>الخزائن</button><button data-page="reports"><b>▤</b>التقارير</button></nav>
@@ -74,261 +81,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:gri
  </div><div class="dialogfoot"><button class="btn primary">حفظ العملية</button><button type="button" class="btn" onclick="closeModal('txModal')">إلغاء</button></div></form></div></div>
 <div class="modal" id="activityModal"><div class="dialog"><h2>إضافة نشاط</h2><form id="activityForm"><div class="field"><label>اسم النشاط</label><input id="activityName" required></div><div class="formgrid"><div class="field"><label>التاريخ</label><input id="activityDate" type="date"></div><div class="field"><label>الميزانية المتوقعة</label><input id="activityBudget" type="number" min="0" step=".01"></div></div><div class="field"><label>الوصف</label><textarea id="activityDescription"></textarea></div><div class="dialogfoot"><button class="btn primary">حفظ النشاط</button><button type="button" class="btn" onclick="closeModal('activityModal')">إلغاء</button></div></form></div></div>
 <div class="modal" id="treasuryModal"><div class="dialog"><h2>إضافة خزينة</h2><form id="treasuryForm"><div class="field"><label>اسم الخزينة</label><input id="treasuryName" required></div><div class="field"><label>الرصيد الافتتاحي</label><input id="treasuryOpening" type="number" min="0" step=".01" value="0"></div><div class="dialogfoot"><button class="btn primary">حفظ الخزينة</button><button type="button" class="btn" onclick="closeModal('treasuryModal')">إلغاء</button></div></form></div></div>
-<script>
-const fmt=n=>new Intl.NumberFormat('ar-EG',{maximumFractionDigits:2}).format(n||0)+' ج.م';
-const today=()=>new Date().toISOString().slice(0,10);
-const supabaseUrl=window.APP_CONFIG?.SUPABASE_URL;
-const supabaseKey=window.APP_CONFIG?.SUPABASE_ANON_KEY;
-const sb=(window.supabase&&supabaseUrl&&supabaseKey)?window.supabase.createClient(supabaseUrl,supabaseKey):null;
-let currentUser=null,currentProfile=null;
-let cloudSnapshot={treasuries:[],activities:[],transactions:[],transfers:[]};
-let db={treasuries:[],activities:[],transactions:[],transfers:[]};
-
-const mapTransfer=r=>({
- id:r.id,
- fromTreasuryId:r.from_treasury_id,
- toTreasuryId:r.to_treasury_id,
- amount:Number(r.amount),
- date:r.transfer_date,
- description:r.description||'',
- status:r.status,
- createdBy:r.created_by,
- approvedBy:r.approved_by
-});const clone=x=>JSON.parse(JSON.stringify(x));
-const mapTreasury=r=>({id:r.id,name:r.name,opening:Number(r.opening_balance||0)});
-const mapActivity=r=>({id:r.id,name:r.name,date:r.event_date||'',budget:Number(r.budget||0),description:r.description||''});
-const mapTransaction=r=>({id:r.id,type:r.type,category:r.category,amount:Number(r.amount),date:r.transaction_date,treasuryId:r.treasury_id,person:r.person_name||'',anonymous:!!r.is_anonymous,description:r.description,method:({'cash':'نقدي','bank_transfer':'تحويل بنكي','wallet':'محفظة إلكترونية','internal':'داخلي'})[r.method]||'نقدي',activityId:r.activity_id||'',status:r.status,created_by:r.created_by,reviewed_by:r.reviewed_by});
-const methodToDb={'نقدي':'cash','تحويل بنكي':'bank_transfer','محفظة إلكترونية':'wallet','داخلي':'internal'};
-async function loadCloudData(){
- const [t,a,x,tr]=await Promise.all([
-  sb.from('treasuries').select('*').eq('active',true).order('created_at'),
-  sb.from('activities').select('*').order('created_at',{ascending:false}),
-  sb.from('transactions').select('*').order('transaction_date',{ascending:false}),
-  sb.from('treasury_transfers').select('*').order('transfer_date',{ascending:false})
- ]);
-
- for(const r of [t,a,x,tr])if(r.error)throw r.error;
-
- db={
-  treasuries:t.data.map(mapTreasury),
-  activities:a.data.map(mapActivity),
-  transactions:x.data.map(mapTransaction),
-  transfers:tr.data.map(mapTransfer)
- };
-
- cloudSnapshot=clone(db);
- render();
- applyRoleUI();
-}
-async function syncCloud(){
- if(!sb||!currentUser)return;
- const old=cloudSnapshot;
- // New treasury and activity records
- for(const row of db.treasuries.filter(x=>!old.treasuries.some(y=>y.id===x.id))){
-  const {error}=await sb.from('treasuries').insert({id:row.id,name:row.name,opening_balance:row.opening});if(error)throw error;
- }
- for(const row of db.activities){
-  const prev=old.activities.find(y=>y.id===row.id);
-  const payload={name:row.name,description:row.description||null,event_date:row.date||null,budget:row.budget||0};
-  if(!prev){const {error}=await sb.from('activities').insert({...payload,id:row.id,created_by:currentUser.id});if(error)throw error;}
-  else if(JSON.stringify(prev)!==JSON.stringify(row)){const {error}=await sb.from('activities').update(payload).eq('id',row.id);if(error)throw error;}
- }
- for(const row of db.transactions){
-  const prev=old.transactions.find(y=>y.id===row.id);
-  if(!prev){
-   const payload={id:row.id,type:row.type,status:row.status,category:row.category,amount:row.amount,transaction_date:row.date,treasury_id:row.treasuryId,activity_id:row.activityId||null,person_name:row.anonymous?null:(row.person||null),is_anonymous:!!row.anonymous,description:row.description,method:methodToDb[row.method]||'cash',created_by:currentUser.id};
-   const {error}=await sb.from('transactions').insert(payload);if(error)throw error;
-  }else if(prev.status!==row.status){
-   const payload={status:row.status,reviewed_by:currentUser.id,reviewed_at:new Date().toISOString()};
-   const {data,error}=await sb.from('transactions').update(payload).eq('id',row.id).eq('status','pending').select('id').single();if(error)throw error;if(!data)throw new Error('لم يتم تحديث العملية؛ ربما تمت مراجعتها من مستخدم آخر.');
-  }
- }
- cloudSnapshot=clone(db);
-}
-const save=()=>{syncCloud().then(()=>{document.getElementById('notice').textContent='تم حفظ التغييرات على قاعدة البيانات السحابية.';}).catch(async e=>{console.error(e);try{await loadCloudData();}catch(_){}alert('لم يتم حفظ التغيير في السحابة: '+(e.message||'راجع الصلاحيات والاتصال'))});};
-async function startSession(){
- if(!sb){document.getElementById('authError').textContent='إعدادات الاتصال غير مكتملة. تأكد من وجود config.js بجوار index.html.';return;}
- const {data:{session},error}=await sb.auth.getSession();if(error)throw error;
- if(session)await finishLogin(session.user);
-}
-async function finishLogin(user){
- currentUser=user;
- const {data:profile,error}=await sb.from('profiles').select('*').eq('id',user.id).single();
- if(error)throw error;if(!profile||!profile.active)throw new Error('الحساب غير مفعل أو لم يتم تعيين دور له في جدول profiles.');
- currentProfile=profile;
- document.getElementById('userAvatar').textContent=(profile.full_name||'م').trim().charAt(0);
- await loadCloudData();
- document.getElementById('authGate').style.display='none';
- document.getElementById('notice').textContent='متصل بالسحابة · المستخدم: '+profile.full_name+' · الدور: '+({admin:'مدير النظام',treasurer:'أمين الصندوق',activity_manager:'مسؤول الأنشطة',reviewer:'مراجع',viewer:'مشاهد'})[profile.role];
-}
-function applyRoleUI(){
- const role=currentProfile?.role;
- const canEnter=['admin','treasurer','activity_manager'].includes(role);
- const canTreasury=['admin','treasurer'].includes(role);
- const canActivity=['admin','treasurer','activity_manager'].includes(role);
- const canReview=['admin','reviewer'].includes(role);
- document.querySelectorAll('button[onclick="openTransaction()"],button[onclick^="openTransaction"]').forEach(b=>{if(!canEnter)b.style.display='none';});
- document.querySelectorAll('button[onclick="openTreasury()"]').forEach(b=>{if(!canTreasury)b.style.display='none';});
- document.querySelectorAll('button[onclick="openActivity()"]').forEach(b=>{if(!canActivity)b.style.display='none';});
- if(!canReview){document.querySelectorAll('#transactionsTable button').forEach(b=>b.style.display='none');}
-document.getElementById('users').querySelector('.notice').textContent='إدارة الحسابات والأدوار تتم من Supabase Auth وجدول profiles بواسطة مدير النظام.';
-document.getElementById('transferForm').style.display=canTreasury?'grid':'none';
-}
-document.getElementById('loginForm').addEventListener('submit',async e=>{
- e.preventDefault();const btn=document.getElementById('loginButton'),err=document.getElementById('authError');btn.disabled=true;btn.textContent='جارٍ الدخول…';err.textContent='';
- try{const {data,error}=await sb.auth.signInWithPassword({email:document.getElementById('loginEmail').value.trim(),password:document.getElementById('loginPassword').value});if(error)throw error;await finishLogin(data.user);}
- catch(ex){err.textContent=ex.message||'تعذر تسجيل الدخول.';}
- finally{btn.disabled=false;btn.textContent='دخول آمن';}
-});
-document.getElementById('logoutButton').addEventListener('click',async()=>{await sb.auth.signOut();location.reload();});
-if(sb){sb.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){document.getElementById('authGate').style.display='flex';}});startSession().catch(e=>{document.getElementById('authError').textContent=e.message||'تعذر تحميل بيانات الحساب.';});}else{document.getElementById('authError').textContent='إعداد الاتصال غير موجود. تأكد من ملف config.js واتصال الإنترنت.';}
-const incomeCats=['عطايا','تبرعات','اشتراكات الأنشطة','اشتراكات دورية','إيرادات أخرى'];
-const expenseCats=['أدوات ووسائل إيضاح','هدايا وجوائز','ضيافة ومأكولات','رحلات ومؤتمرات','تجهيزات وديكورات','مطبوعات','انتقالات ومواصلات','مساعدات وخدمات','مصروفات إدارية','مصروفات أخرى'];
-const sum=(type)=>db.transactions.filter(x=>x.type===type&&x.status==='approved').reduce((s,x)=>s+x.amount,0);
-const treasuryBalance=t=>t.opening+db.transactions.filter(x=>x.treasuryId===t.id&&x.status==='approved').reduce((s,x)=>s+(x.type==='income'?x.amount:-x.amount),0)+db.transfers.filter(x=>x.status==='approved'&&x.toTreasuryId===t.id).reduce((s,x)=>s+x.amount,0)-db.transfers.filter(x=>x.status==='approved'&&x.fromTreasuryId===t.id).reduce((s,x)=>s+x.amount,0);
-function render(){let inc=sum('income'),exp=sum('expense'),bal=db.treasuries.reduce((s,t)=>s+treasuryBalance(t),0);document.getElementById('balance').textContent=fmt(bal);document.getElementById('income').textContent=fmt(inc);document.getElementById('expense').textContent=fmt(exp);document.getElementById('pending').textContent=db.transactions.filter(x=>x.status==='pending').length;document.getElementById('rIncome').textContent=fmt(inc);document.getElementById('rExpense').textContent=fmt(exp);document.getElementById('rNet').textContent=fmt(inc-exp);document.getElementById('rCount').textContent=db.transactions.length;renderRecent();renderTransactions();renderActivities();renderTreasuries();renderChart();renderReport();}
-function table(rows,review=false){if(!rows.length)return '<div class="empty">لا توجد عمليات مسجلة حتى الآن</div>';return `<table><thead><tr><th>التاريخ</th><th>البيان</th><th>التصنيف</th><th>المبلغ</th><th>الحالة</th>${review?'<th>الإجراء</th>':''}</tr></thead><tbody>${rows.map(x=>`<tr><td>${x.date||''}</td><td>${esc(x.description)}</td><td>${esc(x.category)}</td><td class="${x.type==='income'?'green':'red'}">${x.type==='income'?'+':'−'} ${fmt(x.amount)}</td><td>${statusTag(x.status)}</td>${review?`<td>${x.status==='pending'?`<div class="actions"><button class="btn good" onclick="approve('${x.id}')">اعتماد</button><button class="btn danger" onclick="reject('${x.id}')">رفض</button></div>`:'—'}</td>`:''}</tr>`).join('')}</tbody></table>`}
-function statusTag(s){return `<span class="tag ${s}">${s==='approved'?'معتمدة':s==='pending'?'بانتظار المراجعة':'مرفوضة'}</span>`}
-function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function renderRecent(){let rows=[...db.transactions].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);document.getElementById('recent').innerHTML=table(rows)}
-function renderTransactions(){let q=(document.getElementById('txSearch')?.value||'').toLowerCase();let rows=[...db.transactions].filter(x=>(x.description+x.category+(x.person||'')).toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date));let canReview=['admin','reviewer'].includes(currentProfile?.role);document.getElementById('transactionsTable').innerHTML=table(rows,canReview)}
-function renderActivities(){document.getElementById('activityGrid').innerHTML=db.activities.length?db.activities.map(a=>{let inc=db.transactions.filter(x=>x.activityId===a.id&&x.type==='income'&&x.status==='approved').reduce((s,x)=>s+x.amount,0),exp=db.transactions.filter(x=>x.activityId===a.id&&x.type==='expense'&&x.status==='approved').reduce((s,x)=>s+x.amount,0),used=exp;return `<div class="activity"><h3>${esc(a.name)}</h3><div class="muted small">${a.date||'بدون تاريخ'}</div><p class="small">الميزانية: <b>${fmt(a.budget)}</b></p><p class="small green">إيرادات: ${fmt(inc)}</p><p class="small red">مصروفات: ${fmt(exp)}</p><div class="progress"><i style="width:${Math.min(100,a.budget?used/a.budget*100:0)}%"></i></div><div class="muted small">المتبقي من الميزانية: ${fmt(a.budget-exp)}</div></div>`}).join(''):'<div class="empty">لم تتم إضافة أنشطة بعد</div>'}
-function renderTreasuries(){
- document.getElementById('treasuryGrid').innerHTML=db.treasuries.map(t=>`<div class="activity"><div class="muted small">خزينة</div><h3>${esc(t.name)}</h3><div class="value purple" style="font-size:23px;font-weight:800">${fmt(treasuryBalance(t))}</div><div class="muted small">الرصيد الافتتاحي: ${fmt(t.opening)}</div></div>`).join('');
-
- let opts=db.treasuries.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');
- ['txTreasury','fromTreasury','toTreasury'].forEach(id=>document.getElementById(id).innerHTML=opts);
-
- document.getElementById('treasurySummary').innerHTML=db.treasuries.map(t=>`<div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #26364c"><span>${esc(t.name)}</span><b>${fmt(treasuryBalance(t))}</b></div>`).join('');
-
- const canReview=['admin','reviewer'].includes(currentProfile?.role);
- const transfers=[...db.transfers].sort((a,b)=>b.date.localeCompare(a.date));
-
- let html='<div class="box" style="margin-top:16px"><div class="boxhead"><h3>سجل التحويلات بين الخزائن</h3></div>';
-
- if(!transfers.length){
-  html+='<div class="empty">لا توجد تحويلات حتى الآن</div>';
- }else{
-  html+='<table><thead><tr><th>التاريخ</th><th>من خزينة</th><th>إلى خزينة</th><th>المبلغ</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody>';
-
-  html+=transfers.map(x=>{
-   const from=db.treasuries.find(t=>t.id===x.fromTreasuryId)?.name||'—';
-   const to=db.treasuries.find(t=>t.id===x.toTreasuryId)?.name||'—';
-   const action=x.status==='pending'&&canReview
-    ?`<div class="actions"><button class="btn good" onclick="reviewTransfer('${x.id}','approved')">اعتماد</button><button class="btn danger" onclick="reviewTransfer('${x.id}','rejected')">رفض</button></div>`
-    :'—';
-
-   return `<tr><td>${x.date||''}</td><td>${esc(from)}</td><td>${esc(to)}</td><td>${fmt(x.amount)}</td><td>${statusTag(x.status)}</td><td>${action}</td></tr>`;
-  }).join('');
-
-  html+='</tbody></table>';
- }
-
- html+='</div>';
-let history=document.getElementById('transferHistory');
-if(!history){
- history=document.createElement('div');
- history.id='transferHistory';
- document.getElementById('treasuryGrid').after(history);
-}
-history.innerHTML=html;}function renderChart(){let now=new Date(),months=[];for(let i=5;i>=0;i--){let d=new Date(now.getFullYear(),now.getMonth()-i,1);let key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');let ins=db.transactions.filter(x=>x.date.startsWith(key)&&x.type==='income'&&x.status==='approved').reduce((s,x)=>s+x.amount,0),outs=db.transactions.filter(x=>x.date.startsWith(key)&&x.type==='expense'&&x.status==='approved').reduce((s,x)=>s+x.amount,0);months.push({label:d.toLocaleDateString('ar-EG',{month:'short'}),ins,outs})}let max=Math.max(1,...months.flatMap(m=>[m.ins,m.outs]));document.getElementById('chart').innerHTML=months.map(m=>`<div class="barwrap"><div style="display:flex;align-items:end;gap:4px;height:145px"><div class="bar" title="${fmt(m.ins)}" style="height:${Math.max(4,m.ins/max*100)}%"></div><div class="bar exp" title="${fmt(m.outs)}" style="height:${Math.max(4,m.outs/max*100)}%"></div></div><span>${m.label}</span></div>`).join('')}
-function renderReport(){let cats={};db.transactions.filter(x=>x.status==='approved').forEach(x=>{let k=(x.type==='income'?'إيراد: ':'مصروف: ')+x.category;cats[k]=(cats[k]||0)+x.amount});document.getElementById('categoryReport').innerHTML=Object.entries(cats).length?`<table><thead><tr><th>التصنيف</th><th>الإجمالي</th></tr></thead><tbody>${Object.entries(cats).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${fmt(v)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">لا توجد بيانات</div>'}
-function navigate(p){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById(p).classList.remove('hidden');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));let names={dashboard:'لوحة التحكم',transactions:'العمليات المالية',activities:'الأنشطة',treasuries:'الخزائن',reports:'التقارير',users:'المستخدمون',settings:'الإعدادات'};document.getElementById('pageTitle').textContent=names[p];}
-document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
-function openTransaction(){document.getElementById('txForm').reset();document.getElementById('txDate').value=today();document.getElementById('txActivity').innerHTML='<option value="">بدون نشاط</option>'+db.activities.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('');updateCats();document.getElementById('txModal').classList.add('show')}
-function updateCats(){let type=document.getElementById('txType').value;document.getElementById('txCategory').innerHTML=(type==='income'?incomeCats:expenseCats).map(c=>`<option>${c}</option>`).join('')}
-document.getElementById('txType').addEventListener('change',updateCats);
-function closeModal(id){document.getElementById(id).classList.remove('show')}
-document.getElementById('txForm').addEventListener('submit',e=>{e.preventDefault();let type=txType.value,amount=Number(txAmount.value);if(!amount||amount<=0)return alert('أدخل مبلغًا صحيحًا');let item={id:crypto.randomUUID(),type,category:txCategory.value,amount,date:txDate.value,treasuryId:txTreasury.value,person:txAnonymous.checked?'':txPerson.value,anonymous:txAnonymous.checked,description:txDescription.value,method:txMethod.value,activityId:txActivity.value,status:type==='expense'?'pending':'approved'};db.transactions.push(item);save();closeModal('txModal');render();alert(type==='expense'?'تم تسجيل المصروف وإرساله للمراجعة. لن يؤثر على رصيد الخزينة قبل الاعتماد.':'تم تسجيل الإيراد.');});
-function approve(id){if(!['admin','reviewer'].includes(currentProfile?.role))return alert('ليس لديك صلاحية الاعتماد.');let x=db.transactions.find(t=>t.id===id);if(x&&x.status==='pending'){x.status='approved';save();render()}}
-async function reviewTransfer(id,status){
- if(!['admin','reviewer'].includes(currentProfile?.role))
-  return alert('ليس لديك صلاحية الاعتماد.');
-
- if(!['approved','rejected'].includes(status))
-  return alert('حالة التحويل غير صحيحة.');
-
- const transfer=db.transfers.find(x=>x.id===id);
- if(!transfer||transfer.status!=='pending')
-  return alert('التحويل غير موجود أو تمت مراجعته بالفعل.');
-
- const message=status==='approved'
-  ?'هل أنت متأكد من اعتماد التحويل؟'
-  :'هل أنت متأكد من رفض التحويل؟';
-
- if(!confirm(message))return;
-
- try{
-  const {data,error}=await sb.from('treasury_transfers')
-   .update({
-    status,
-    approved_by:currentUser.id
-   })
-   .eq('id',id)
-   .eq('status','pending')
-   .select('id')
-   .maybeSingle();
-
-  if(error)throw error;
-  if(!data)throw new Error('لم يتم تحديث التحويل. راجع صلاحيات قاعدة البيانات.');
-
-  await loadCloudData();
-  alert(status==='approved'?'تم اعتماد التحويل.':'تم رفض التحويل.');
- }catch(err){
-  alert('تعذر تنفيذ الإجراء: '+err.message);
- }
-}
- 
- function reject(id){if(!['admin','reviewer'].includes(currentProfile?.role))return alert('ليس لديك صلاحية الرفض.');let x=db.transactions.find(t=>t.id===id);if(x&&x.status==='pending'){x.status='rejected';save();render()}}
-function openActivity(){activityForm.reset();activityModal.classList.add('show')}
-document.getElementById('activityForm').addEventListener('submit',e=>{e.preventDefault();db.activities.push({id:crypto.randomUUID(),name:activityName.value,date:activityDate.value,budget:Number(activityBudget.value)||0,description:activityDescription.value});save();closeModal('activityModal');render()});
-function openTreasury(){treasuryForm.reset();treasuryModal.classList.add('show')}
-document.getElementById('treasuryForm').addEventListener('submit',e=>{e.preventDefault();db.treasuries.push({id:crypto.randomUUID(),name:treasuryName.value,opening:Number(treasuryOpening.value)||0});save();closeModal('treasuryModal');render()});
-document.getElementById('transferForm').addEventListener('submit',async e=>{
- e.preventDefault();
-
- const from=document.getElementById('fromTreasury').value;
- const to=document.getElementById('toTreasury').value;
- const amount=Number(document.getElementById('transferAmount').value);
- const description=document.getElementById('transferNote').value.trim();
-
- if(!from||!to)return alert('اختار الخزنتين.');
- if(from===to)return alert('مينفعش التحويل لنفس الخزينة.');
- if(!amount||amount<=0)return alert('أدخل مبلغ صحيح.');
-const availableBalance=treasuryBalance(db.treasuries.find(t=>t.id===from))
--db.transfers
-.filter(t=>t.fromTreasuryId===from&&t.status==='pending')
-.reduce((sum,t)=>sum+t.amount,0);
-
-if(amount>availableBalance)
- return alert('رصيد الخزينة غير كافٍ لإتمام التحويل.');
- const btn=e.submitter;
- if(btn)btn.disabled=true;
-
- try{
-  const {error}=await sb.from('treasury_transfers').insert({
-   from_treasury_id:from,
-   to_treasury_id:to,
-   amount,
-   transfer_date:today(),
-   description,
-   created_by:currentUser.id,
-   status:'pending'
-  });
-
-  if(error)throw error;
-
-  e.target.reset();
-  await loadCloudData();
-  alert('تم تسجيل طلب التحويل، وهو الآن في انتظار الاعتماد.');
- }catch(err){
-  alert('تعذر تسجيل التحويل: '+err.message);
- }finally{
-  if(btn)btn.disabled=false;
- }
-});
-function exportCSV(){let rows=[['التاريخ','النوع','التصنيف','المبلغ','الخزينة','البيان','الحالة'],...db.transactions.map(x=>[x.date,x.type==='income'?'إيراد':'مصروف',x.category,x.amount,db.treasuries.find(t=>t.id===x.treasuryId)?.name||'',x.description,x.status])];let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='تقرير-مدارس-الأحد.csv';a.click();URL.revokeObjectURL(a.href)}
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-// لا تُعرض أي بيانات تجريبية. يبدأ العرض بعد تسجيل الدخول وتحميل بيانات Supabase.
-</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){navigator.serviceWorker.register("./sw.js").catch(console.warn)}</script>
 </body></html>
